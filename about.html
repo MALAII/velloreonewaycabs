@@ -9,7 +9,7 @@
 <meta name="author" content="Vellore One Way Cabs">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://velloreonewaycabs.com/about.html">
-<meta name="theme-color" content="#17191B">
+<meta name="theme-color" content="#0E1013">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -92,23 +92,6 @@
         "@id": "https://velloreonewaycabs.com/#business"
       },
       "inLanguage": "en-IN"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://velloreonewaycabs.com/index.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "About",
-          "item": "https://velloreonewaycabs.com/about.html"
-        }
-      ]
     }
   ]
 }
@@ -171,9 +154,6 @@
       <img src="assets/images/hero-about.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
     </div>
     <div class="container page-hero__inner">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">About</span>
-      </nav>
       <p class="eyebrow">Our story</p>
       <h1 id="page-title">A quiet standard for road travel.</h1>
       <p>Vellore One Way Cabs exists for the journey between the plan and the destination — the part
@@ -200,8 +180,8 @@
           <ul class="stat-list" data-reveal data-delay="220">
             <li><strong>Vellore</strong><span>Service base in Tamil Nadu</span></li>
             <li><strong>One way</strong><span>Drop-focused journey planning</span></li>
-            <li><strong>3</strong><span>Vehicle categories to choose from</span></li>
-            <li><strong>38</strong><span>Tamil Nadu districts to enquire about</span></li>
+            <li><strong data-count="3">3</strong><span>Vehicle categories to choose from</span></li>
+            <li><strong data-count="38">38</strong><span>Tamil Nadu districts to enquire about</span></li>
           </ul>
         </div>
         <div class="intro-figure" data-reveal="mask">
@@ -319,6 +299,15 @@
           deliberately simple so that nothing important gets lost between here and the pickup point.</p>
       </div>
       <div class="process">
+        <div class="process__cab" aria-hidden="true">
+          <svg viewBox="0 0 64 28" fill="none">
+            <polygon points="55,14 64,10 64,20 55,18" fill="#FDE047" opacity="0.45"/>
+            <path d="M8 17h46c1.5 0 2.5-1 2.5-2.5 0-2-2-3.5-6-4L41 4.5C39 3 36 2.5 31 2.5H19c-3.5 0-6 1.5-8 4.5L6.5 11.5C5 12.2 4 13.5 4 15c0 1.2 1 2 4 2z" fill="#F59E0B"/>
+            <path d="M14.5 10.5 18 5.5h12.5c3 0 5 .5 6.8 2l3 3H14.5z" fill="#0E1013" opacity="0.92"/>
+            <g class="wheel-rot"><circle cx="15" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="15" y1="15.5" x2="15" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g>
+            <g class="wheel-rot"><circle cx="44" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="44" y1="15.5" x2="44" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g>
+          </svg>
+        </div>
         <article class="step" data-reveal><div class="step__num">01</div><h3>Where and when</h3><p>Pickup point, destination, date and time — including any flight or appointment deadlines.</p></article>
         <article class="step" data-reveal data-delay="100"><div class="step__num">02</div><h3>Who is travelling</h3><p>Passenger count, luggage and any comfort preference such as a lower step or extra boot space.</p></article>
         <article class="step" data-reveal data-delay="200"><div class="step__num">03</div><h3>Which vehicle</h3><p>Sedan, SUV or premium category, matched to the route and availability on your travel date.</p></article>
@@ -338,7 +327,7 @@
         <h2 id="about-cta" data-reveal data-delay="60">Plan a journey the way it should be planned.</h2>
         <p data-reveal data-delay="120">Tell us the route and the date. We will take it from there.</p>
         <div class="hero__actions" data-reveal data-delay="160">
-          <a class="btn" href="https://wa.me/919042209448?text=Hello%20Vellore%20One%20Way%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab%20ride" target="_blank" rel="noopener">Book your ride <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--sheen" href="https://wa.me/919042209448?text=Hello%20Vellore%20One%20Way%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab%20ride" target="_blank" rel="noopener">Book your ride <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn--ghost" href="services.html">View services</a>
         </div>
       </div>

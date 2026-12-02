@@ -56,19 +56,38 @@ const TARIFF_CONFIG = {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------ */
-  /* 1. Sticky navigation                                                */
+  /* 1. Sticky navigation & Scroll progress bar                          */
   /* ------------------------------------------------------------------ */
   function initHeader() {
     const header = $(".site-header");
     if (!header) return;
-    let lastY = window.scrollY;
+
+    let progressBar = $(".scroll-progress", header);
+    if (!progressBar) {
+      progressBar = document.createElement("span");
+      progressBar.className = "scroll-progress";
+      progressBar.setAttribute("aria-hidden", "true");
+      header.appendChild(progressBar);
+    }
+
+    let ticking = false;
     const update = () => {
       const y = window.scrollY;
       header.classList.toggle("is-scrolled", y > 24);
-      lastY = y;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+      header.style.setProperty("--scroll-p", pct.toFixed(4));
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
     };
     update();
-    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
   }
 
   /* ------------------------------------------------------------------ */
@@ -110,14 +129,15 @@ const TARIFF_CONFIG = {
   }
 
   /* ------------------------------------------------------------------ */
-  /* 3. Scroll reveals                                                   */
+  /* 3. Scroll reveals & timeline choreography                           */
   /* ------------------------------------------------------------------ */
   function initReveals() {
     const items = $$("[data-reveal]");
-    if (!items.length) return;
+    const timelines = $$(".process");
 
     if (!("IntersectionObserver" in window) || prefersReducedMotion) {
       items.forEach((el) => el.classList.add("is-visible"));
+      timelines.forEach((el) => el.classList.add("is-inview"));
       return;
     }
 
@@ -128,13 +148,90 @@ const TARIFF_CONFIG = {
           const el = entry.target;
           const delay = el.dataset.delay;
           if (delay) el.style.setProperty("--d", delay + "ms");
-          el.classList.add("is-visible");
+          if (el.classList.contains("process")) el.classList.add("is-inview");
+          else el.classList.add("is-visible");
           observer.unobserve(el);
         });
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
     items.forEach((el) => observer.observe(el));
+    timelines.forEach((el) => observer.observe(el));
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 3b. Interactive pointer spotlight glow on cards                     */
+  /* ------------------------------------------------------------------ */
+  function initSpotlight() {
+    if (prefersReducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const cards = $$(".service-card, .vehicle, .vehicle-tariff, .benefit, .value-card, .testimonial");
+    if (!cards.length) return;
+
+    cards.forEach((card) => {
+      let frame = null;
+      let mx = 0;
+      let my = 0;
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        mx = e.clientX - rect.left;
+        my = e.clientY - rect.top;
+        if (!frame) {
+          frame = window.requestAnimationFrame(() => {
+            card.style.setProperty("--mx", `${mx.toFixed(0)}px`);
+            card.style.setProperty("--my", `${my.toFixed(0)}px`);
+            frame = null;
+          });
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 3c. Animated metric counters                                        */
+  /* ------------------------------------------------------------------ */
+  function initCounters() {
+    const counters = $$("[data-count]");
+    if (!counters.length) return;
+
+    const finish = (el) => {
+      const target = el.dataset.count;
+      const suffix = el.dataset.suffix || "";
+      if (target) el.textContent = target + suffix;
+    };
+
+    if (!("IntersectionObserver" in window) || prefersReducedMotion) {
+      counters.forEach(finish);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.dataset.count, 10);
+          const suffix = el.dataset.suffix || "";
+          if (isNaN(target)) {
+            finish(el);
+            observer.unobserve(el);
+            return;
+          }
+          const duration = 900;
+          const start = performance.now();
+          const tick = (now) => {
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(target * eased) + suffix;
+            if (progress < 1) window.requestAnimationFrame(tick);
+            else finish(el);
+          };
+          window.requestAnimationFrame(tick);
+          observer.unobserve(el);
+        });
+      },
+      { threshold: 0.35 }
+    );
+    counters.forEach((el) => observer.observe(el));
   }
 
   /* ------------------------------------------------------------------ */
@@ -397,13 +494,15 @@ const TARIFF_CONFIG = {
   }
 
   /* ------------------------------------------------------------------ */
-  /* 9. Prefill enquiry from route / vehicle buttons                     */
+  /* 9. Prefill enquiry from route buttons with highlight feedback       */
   /* ------------------------------------------------------------------ */
   function initEnquiryPrefill() {
     $$("[data-prefill-drop]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (!btn.dataset.prefillDrop) return;
         const form = $("#bookingForm");
         if (!form) return;
+        const card = $(".booking__card");
         const drop = form.querySelector('[name="drop"]');
         const pickup = form.querySelector('[name="pickup"]');
         const vehicle = form.querySelector('[name="vehicle"]');
@@ -412,6 +511,12 @@ const TARIFF_CONFIG = {
         if (vehicle && btn.dataset.prefillVehicle) vehicle.value = btn.dataset.prefillVehicle;
         const target = $("#booking") || form;
         target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+        if (card) {
+          card.classList.remove("is-highlighted");
+          void card.offsetWidth;
+          card.classList.add("is-highlighted");
+          setTimeout(() => card.classList.remove("is-highlighted"), 2000);
+        }
         setTimeout(() => {
           const focusField = form.querySelector('[name="name"]');
           if (focusField) focusField.focus({ preventScroll: true });
@@ -591,6 +696,8 @@ const TARIFF_CONFIG = {
     initMobileNav();
     initHeroWords();
     initReveals();
+    initSpotlight();
+    initCounters();
     initParallax();
     initAccordions();
     initBookingForm();

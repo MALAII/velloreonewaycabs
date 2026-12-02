@@ -9,7 +9,7 @@
 <meta name="author" content="Vellore One Way Cabs">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://velloreonewaycabs.com/services.html">
-<meta name="theme-color" content="#17191B">
+<meta name="theme-color" content="#0E1013">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -257,23 +257,6 @@
           }
         }
       ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://velloreonewaycabs.com/index.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Services",
-          "item": "https://velloreonewaycabs.com/services.html"
-        }
-      ]
     }
   ]
 }
@@ -336,13 +319,28 @@
       <img src="assets/images/hero-services.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
     </div>
     <div class="container page-hero__inner">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Services</span>
-      </nav>
       <p class="eyebrow">What we arrange</p>
       <h1 id="page-title">Six services. One clear way of travelling.</h1>
       <p>From a single one way drop to a week-long family circuit, each journey is planned around the same
         principles: the right vehicle, a route that makes sense and a fare you understood before you left.</p>
+      <div class="hero__route-track" data-hero-fade style="--i:2" aria-hidden="true">
+        <div class="hero__route-labels">
+          <span>Vellore Hub</span>
+          <span class="hero__route-tag">One Way &middot; Round Trip &middot; Airport</span>
+          <span>24/7 Dispatch</span>
+        </div>
+        <div class="hero__road-line"></div>
+        <div class="hero__cab-runner">
+          <svg class="cab-svg" viewBox="0 0 64 28" fill="none">
+            <polygon points="55,14 64,10 64,20 55,18" fill="#FDE047" opacity="0.5"/>
+            <path d="M8 17h46c1.5 0 2.5-1 2.5-2.5 0-2-2-3.5-6-4L41 4.5C39 3 36 2.5 31 2.5H19c-3.5 0-6 1.5-8 4.5L6.5 11.5C5 12.2 4 13.5 4 15c0 1.2 1 2 4 2z" fill="#F59E0B"/>
+            <path d="M14.5 10.5 18 5.5h12.5c3 0 5 .5 6.8 2l3 3H14.5z" fill="#0E1013" opacity="0.92"/>
+            <rect x="24" y="0.5" width="7" height="2" rx="1" fill="#FEF08A"/>
+            <g class="wheel-rot"><circle cx="15" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="15" y1="15.5" x2="15" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g>
+            <g class="wheel-rot"><circle cx="44" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="44" y1="15.5" x2="44" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g>
+          </svg>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -360,6 +358,7 @@
       <article class="service-detail" id="one-way">
         <div class="service-detail__media" data-reveal="mask">
           <img src="assets/images/service-oneway.jpg" alt="One Way Drop Taxi service from Vellore, Tamil Nadu" width="1100" height="760" loading="lazy" decoding="async">
+          <span class="vehicle__tier"><span class="vehicle__tier-cab" aria-hidden="true"><svg viewBox="0 0 64 28" fill="none"><path d="M8 17h46c1.5 0 2.5-1 2.5-2.5 0-2-2-3.5-6-4L41 4.5C39 3 36 2.5 31 2.5H19c-3.5 0-6 1.5-8 4.5L6.5 11.5C5 12.2 4 13.5 4 15c0 1.2 1 2 4 2z" fill="currentColor"/><path d="M14.5 10.5 18 5.5h12.5c3 0 5 .5 6.8 2l3 3H14.5z" fill="#0E1013" opacity="0.92"/><g class="wheel-rot"><circle cx="15" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="15" y1="15.5" x2="15" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g><g class="wheel-rot"><circle cx="44" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="44" y1="15.5" x2="44" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g></svg></span>One Way Drop</span>
         </div>
         <div>
           <span class="service-detail__index">Service 01</span>
@@ -373,12 +372,20 @@
           </ul>
           <h3>Suitable for</h3>
           <ul class="mini-list"><li>Chennai, Bengaluru, Tirupati and nearby city drops</li><li>Airport and railway station transfers</li><li>Single-direction business travel</li></ul>
+          <div class="service-card__road service-detail__road" data-reveal aria-hidden="true">
+            <span class="service-card__lane"></span>
+            <div class="service-card__track">
+              <span class="service-card__cab"><svg viewBox="0 0 64 28" fill="none"><polygon points="55,14 64,10 64,20 55,18" fill="#FDE047" opacity="0.45"/><path d="M8 17h46c1.5 0 2.5-1 2.5-2.5 0-2-2-3.5-6-4L41 4.5C39 3 36 2.5 31 2.5H19c-3.5 0-6 1.5-8 4.5L6.5 11.5C5 12.2 4 13.5 4 15c0 1.2 1 2 4 2z" fill="#F59E0B"/><path d="M14.5 10.5 18 5.5h12.5c3 0 5 .5 6.8 2l3 3H14.5z" fill="#0E1013" opacity="0.92"/><g class="wheel-rot"><circle cx="15" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="15" y1="15.5" x2="15" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g><g class="wheel-rot"><circle cx="44" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="44" y1="15.5" x2="44" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g></svg></span>
+            </div>
+            <span class="service-card__mode">A &rarr; City Drop</span>
+          </div>
           <a class="btn btn--outline btn--sm" href="https://wa.me/919042209448?text=Hello%20Vellore%20One%20Way%20Cabs%2C%20I%20would%20like%20to%20enquire%20about%20One%20Way%20Drop%20Taxi" target="_blank" rel="noopener">Enquire about One Way Drop Taxi</a>
         </div>
       </article>
       <article class="service-detail" id="round-trip">
         <div class="service-detail__media" data-reveal="mask">
           <img src="assets/images/service-roundtrip.jpg" alt="Round Trip Taxi service from Vellore, Tamil Nadu" width="1100" height="760" loading="lazy" decoding="async">
+          <span class="vehicle__tier"><span class="vehicle__tier-cab" aria-hidden="true"><svg viewBox="0 0 64 28" fill="none"><path d="M8 17h46c1.5 0 2.5-1 2.5-2.5 0-2-2-3.5-6-4L41 4.5C39 3 36 2.5 31 2.5H19c-3.5 0-6 1.5-8 4.5L6.5 11.5C5 12.2 4 13.5 4 15c0 1.2 1 2 4 2z" fill="currentColor"/><path d="M14.5 10.5 18 5.5h12.5c3 0 5 .5 6.8 2l3 3H14.5z" fill="#0E1013" opacity="0.92"/><g class="wheel-rot"><circle cx="15" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="15" y1="15.5" x2="15" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g><g class="wheel-rot"><circle cx="44" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="44" y1="15.5" x2="44" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g></svg></span>Round Trip</span>
         </div>
         <div>
           <span class="service-detail__index">Service 02</span>
@@ -392,12 +399,20 @@
           </ul>
           <h3>Suitable for</h3>
           <ul class="mini-list"><li>Same-day return journeys</li><li>Multi-day family itineraries</li><li>Pilgrimage and temple circuits</li></ul>
+          <div class="service-card__road service-card__road--round service-detail__road" data-reveal aria-hidden="true">
+            <span class="service-card__lane"></span>
+            <div class="service-card__track">
+              <span class="service-card__cab"><svg viewBox="0 0 64 28" fill="none"><polygon points="55,14 64,10 64,20 55,18" fill="#FDE047" opacity="0.45"/><path d="M8 17h46c1.5 0 2.5-1 2.5-2.5 0-2-2-3.5-6-4L41 4.5C39 3 36 2.5 31 2.5H19c-3.5 0-6 1.5-8 4.5L6.5 11.5C5 12.2 4 13.5 4 15c0 1.2 1 2 4 2z" fill="#F59E0B"/><path d="M14.5 10.5 18 5.5h12.5c3 0 5 .5 6.8 2l3 3H14.5z" fill="#0E1013" opacity="0.92"/><g class="wheel-rot"><circle cx="15" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="15" y1="15.5" x2="15" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g><g class="wheel-rot"><circle cx="44" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="44" y1="15.5" x2="44" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g></svg></span>
+            </div>
+            <span class="service-card__mode">Out &#8644; Return</span>
+          </div>
           <a class="btn btn--outline btn--sm" href="https://wa.me/919042209448?text=Hello%20Vellore%20One%20Way%20Cabs%2C%20I%20would%20like%20to%20enquire%20about%20Round%20Trip%20Taxi" target="_blank" rel="noopener">Enquire about Round Trip Taxi</a>
         </div>
       </article>
       <article class="service-detail" id="local">
         <div class="service-detail__media" data-reveal="mask">
           <img src="assets/images/service-local.jpg" alt="Local Cab Service service from Vellore, Tamil Nadu" width="1100" height="760" loading="lazy" decoding="async">
+          <span class="vehicle__tier"><span class="vehicle__tier-cab" aria-hidden="true"><svg viewBox="0 0 64 28" fill="none"><path d="M8 17h46c1.5 0 2.5-1 2.5-2.5 0-2-2-3.5-6-4L41 4.5C39 3 36 2.5 31 2.5H19c-3.5 0-6 1.5-8 4.5L6.5 11.5C5 12.2 4 13.5 4 15c0 1.2 1 2 4 2z" fill="currentColor"/><path d="M14.5 10.5 18 5.5h12.5c3 0 5 .5 6.8 2l3 3H14.5z" fill="#0E1013" opacity="0.92"/><g class="wheel-rot"><circle cx="15" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="15" y1="15.5" x2="15" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g><g class="wheel-rot"><circle cx="44" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="44" y1="15.5" x2="44" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g></svg></span>City Rides</span>
         </div>
         <div>
           <span class="service-detail__index">Service 03</span>
@@ -411,12 +426,20 @@
           </ul>
           <h3>Suitable for</h3>
           <ul class="mini-list"><li>Point-to-point rides within the city</li><li>Hourly bookings for errands and appointments</li><li>Multiple stops in a single day</li></ul>
+          <div class="service-card__road service-card__road--stops service-detail__road" data-reveal aria-hidden="true">
+            <span class="service-card__lane"></span>
+            <div class="service-card__track">
+              <span class="service-card__cab"><svg viewBox="0 0 64 28" fill="none"><polygon points="55,14 64,10 64,20 55,18" fill="#FDE047" opacity="0.45"/><path d="M8 17h46c1.5 0 2.5-1 2.5-2.5 0-2-2-3.5-6-4L41 4.5C39 3 36 2.5 31 2.5H19c-3.5 0-6 1.5-8 4.5L6.5 11.5C5 12.2 4 13.5 4 15c0 1.2 1 2 4 2z" fill="#F59E0B"/><path d="M14.5 10.5 18 5.5h12.5c3 0 5 .5 6.8 2l3 3H14.5z" fill="#0E1013" opacity="0.92"/><g class="wheel-rot"><circle cx="15" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="15" y1="15.5" x2="15" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g><g class="wheel-rot"><circle cx="44" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="44" y1="15.5" x2="44" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g></svg></span>
+            </div>
+            <span class="service-card__mode">City Stops</span>
+          </div>
           <a class="btn btn--outline btn--sm" href="https://wa.me/919042209448?text=Hello%20Vellore%20One%20Way%20Cabs%2C%20I%20would%20like%20to%20enquire%20about%20Local%20Cab%20Service" target="_blank" rel="noopener">Enquire about Local Cab Service</a>
         </div>
       </article>
       <article class="service-detail" id="outstation">
         <div class="service-detail__media" data-reveal="mask">
           <img src="assets/images/service-outstation.jpg" alt="Outstation Taxi service from Vellore, Tamil Nadu" width="1100" height="760" loading="lazy" decoding="async">
+          <span class="vehicle__tier"><span class="vehicle__tier-cab" aria-hidden="true"><svg viewBox="0 0 64 28" fill="none"><rect x="13" y="1" width="22" height="1.6" rx="0.8" fill="#FCD34D"/><path d="M7 18h48c1.6 0 2.5-1 2.5-2.6 0-2.2-1.8-3.8-5.5-4.4L42 4C40.5 2.8 38 2.5 34 2.5H13c-2.5 0-4.2 1.2-5 3.6L6 13c-.8 1.4-1 2.6-1 3.4 0 1 .8 1.6 2 1.6z" fill="currentColor"/><path d="M10.5 10.2 12 4.8h12v5.4H10.5zm15.5 0V4.8h11.5c1.8 0 3.2.5 4.4 1.6l3.2 3.8H26z" fill="#0E1013" opacity="0.92"/><g class="wheel-rot"><circle cx="16" cy="19.5" r="4.8" fill="#0E1013" stroke="#FCD34D" stroke-width="1.5"/><line x1="16" y1="15.8" x2="16" y2="23.2" stroke="#FCD34D" stroke-width="1"/></g><g class="wheel-rot"><circle cx="45" cy="19.5" r="4.8" fill="#0E1013" stroke="#FCD34D" stroke-width="1.5"/><line x1="45" y1="15.8" x2="45" y2="23.2" stroke="#FCD34D" stroke-width="1"/></g></svg></span>Outstation SUV</span>
         </div>
         <div>
           <span class="service-detail__index">Service 04</span>
@@ -430,12 +453,20 @@
           </ul>
           <h3>Suitable for</h3>
           <ul class="mini-list"><li>Weekend trips to hill stations and coastal towns</li><li>Multi-city business travel</li><li>Family visits across the state</li></ul>
+          <div class="service-card__road service-detail__road" data-reveal aria-hidden="true">
+            <span class="service-card__lane"></span>
+            <div class="service-card__track">
+              <span class="service-card__cab"><svg viewBox="0 0 64 28" fill="none"><polygon points="56,14 64,9.5 64,19.5 56,18" fill="#FDE047" opacity="0.45"/><rect x="13" y="1" width="22" height="1.6" rx="0.8" fill="#FCD34D"/><path d="M7 18h48c1.6 0 2.5-1 2.5-2.6 0-2.2-1.8-3.8-5.5-4.4L42 4C40.5 2.8 38 2.5 34 2.5H13c-2.5 0-4.2 1.2-5 3.6L6 13c-.8 1.4-1 2.6-1 3.4 0 1 .8 1.6 2 1.6z" fill="#F59E0B"/><path d="M10.5 10.2 12 4.8h12v5.4H10.5zm15.5 0V4.8h11.5c1.8 0 3.2.5 4.4 1.6l3.2 3.8H26z" fill="#0E1013" opacity="0.92"/><g class="wheel-rot"><circle cx="16" cy="19.5" r="4.8" fill="#0E1013" stroke="#FCD34D" stroke-width="1.5"/><line x1="16" y1="15.8" x2="16" y2="23.2" stroke="#FCD34D" stroke-width="1"/></g><g class="wheel-rot"><circle cx="45" cy="19.5" r="4.8" fill="#0E1013" stroke="#FCD34D" stroke-width="1.5"/><line x1="45" y1="15.8" x2="45" y2="23.2" stroke="#FCD34D" stroke-width="1"/></g></svg></span>
+            </div>
+            <span class="service-card__mode">TN Highways</span>
+          </div>
           <a class="btn btn--outline btn--sm" href="https://wa.me/919042209448?text=Hello%20Vellore%20One%20Way%20Cabs%2C%20I%20would%20like%20to%20enquire%20about%20Outstation%20Taxi" target="_blank" rel="noopener">Enquire about Outstation Taxi</a>
         </div>
       </article>
       <article class="service-detail" id="airport">
         <div class="service-detail__media" data-reveal="mask">
           <img src="assets/images/service-airport.jpg" alt="Airport Transfers service from Vellore, Tamil Nadu" width="1100" height="760" loading="lazy" decoding="async">
+          <span class="vehicle__tier"><span class="vehicle__tier-cab" aria-hidden="true"><svg viewBox="0 0 64 28" fill="none"><path d="M8 17h46c1.5 0 2.5-1 2.5-2.5 0-2-2-3.5-6-4L41 4.5C39 3 36 2.5 31 2.5H19c-3.5 0-6 1.5-8 4.5L6.5 11.5C5 12.2 4 13.5 4 15c0 1.2 1 2 4 2z" fill="currentColor"/><path d="M14.5 10.5 18 5.5h12.5c3 0 5 .5 6.8 2l3 3H14.5z" fill="#0E1013" opacity="0.92"/><g class="wheel-rot"><circle cx="15" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="15" y1="15.5" x2="15" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g><g class="wheel-rot"><circle cx="44" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="44" y1="15.5" x2="44" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g></svg></span>Terminal Run</span>
         </div>
         <div>
           <span class="service-detail__index">Service 05</span>
@@ -449,12 +480,20 @@
           </ul>
           <h3>Suitable for</h3>
           <ul class="mini-list"><li>Chennai International Airport departures and arrivals</li><li>Tirupati, Bengaluru and Salem airport runs</li><li>Early morning and late-night flights</li></ul>
+          <div class="service-card__road service-card__road--express service-detail__road" data-reveal aria-hidden="true">
+            <span class="service-card__lane"></span>
+            <div class="service-card__track">
+              <span class="service-card__cab"><svg viewBox="0 0 64 28" fill="none"><polygon points="55,14 64,10 64,20 55,18" fill="#FDE047" opacity="0.45"/><path d="M8 17h46c1.5 0 2.5-1 2.5-2.5 0-2-2-3.5-6-4L41 4.5C39 3 36 2.5 31 2.5H19c-3.5 0-6 1.5-8 4.5L6.5 11.5C5 12.2 4 13.5 4 15c0 1.2 1 2 4 2z" fill="#F59E0B"/><path d="M14.5 10.5 18 5.5h12.5c3 0 5 .5 6.8 2l3 3H14.5z" fill="#0E1013" opacity="0.92"/><g class="wheel-rot"><circle cx="15" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="15" y1="15.5" x2="15" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g><g class="wheel-rot"><circle cx="44" cy="19" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="44" y1="15.5" x2="44" y2="22.5" stroke="#FCD34D" stroke-width="1"/></g></svg></span>
+            </div>
+            <span class="service-card__mode">Flight Sync</span>
+          </div>
           <a class="btn btn--outline btn--sm" href="https://wa.me/919042209448?text=Hello%20Vellore%20One%20Way%20Cabs%2C%20I%20would%20like%20to%20enquire%20about%20Airport%20Transfers" target="_blank" rel="noopener">Enquire about Airport Transfers</a>
         </div>
       </article>
       <article class="service-detail" id="family">
         <div class="service-detail__media" data-reveal="mask">
           <img src="assets/images/service-family.jpg" alt="Family &amp; Group Travel service from Vellore, Tamil Nadu" width="1100" height="760" loading="lazy" decoding="async">
+          <span class="vehicle__tier"><span class="vehicle__tier-cab" aria-hidden="true"><svg viewBox="0 0 64 28" fill="none"><path d="M5 18h51c1.4 0 2.2-.9 2.2-2.4 0-2-1.8-3.6-5.2-4.2L44 4.2C42 2.8 39 2.2 34.5 2.2H12c-3 0-4.8 1.2-6 4L3.5 12.8C2.8 14 2.5 15.2 2.5 16.2c0 1.1.9 1.8 2.5 1.8z" fill="currentColor"/><path d="M7.5 10.5 9.8 4.6h10.5v5.9H7.5zm14.5 0V4.6h10.5v5.9H22zm14.2 0V4.6h4c2 0 3.5.6 5 2l3.3 3.9H36.2z" fill="#0E1013" opacity="0.92"/><g class="wheel-rot"><circle cx="14" cy="19.2" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="14" y1="15.7" x2="14" y2="22.7" stroke="#FCD34D" stroke-width="1"/></g><g class="wheel-rot"><circle cx="47" cy="19.2" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="47" y1="15.7" x2="47" y2="22.7" stroke="#FCD34D" stroke-width="1"/></g></svg></span>Family MPV</span>
         </div>
         <div>
           <span class="service-detail__index">Service 06</span>
@@ -468,6 +507,13 @@
           </ul>
           <h3>Suitable for</h3>
           <ul class="mini-list"><li>Family holidays and wedding travel</li><li>Group pilgrimages</li><li>Airport runs with multiple suitcases</li></ul>
+          <div class="service-card__road service-detail__road" data-reveal aria-hidden="true">
+            <span class="service-card__lane"></span>
+            <div class="service-card__track">
+              <span class="service-card__cab"><svg viewBox="0 0 64 28" fill="none"><polygon points="57,14.5 64,10.5 64,20 57,18" fill="#FDE047" opacity="0.45"/><path d="M5 18h51c1.4 0 2.2-.9 2.2-2.4 0-2-1.8-3.6-5.2-4.2L44 4.2C42 2.8 39 2.2 34.5 2.2H12c-3 0-4.8 1.2-6 4L3.5 12.8C2.8 14 2.5 15.2 2.5 16.2c0 1.1.9 1.8 2.5 1.8z" fill="#F59E0B"/><path d="M7.5 10.5 9.8 4.6h10.5v5.9H7.5zm14.5 0V4.6h10.5v5.9H22zm14.2 0V4.6h4c2 0 3.5.6 5 2l3.3 3.9H36.2z" fill="#0E1013" opacity="0.92"/><g class="wheel-rot"><circle cx="14" cy="19.2" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="14" y1="15.7" x2="14" y2="22.7" stroke="#FCD34D" stroke-width="1"/></g><g class="wheel-rot"><circle cx="47" cy="19.2" r="4.5" fill="#0E1013" stroke="#FCD34D" stroke-width="1.4"/><line x1="47" y1="15.7" x2="47" y2="22.7" stroke="#FCD34D" stroke-width="1"/></g></svg></span>
+            </div>
+            <span class="service-card__mode">6&ndash;7 Seats</span>
+          </div>
           <a class="btn btn--outline btn--sm" href="https://wa.me/919042209448?text=Hello%20Vellore%20One%20Way%20Cabs%2C%20I%20would%20like%20to%20enquire%20about%20Family%20and%20Group%20Travel" target="_blank" rel="noopener">Enquire about Family and Group Travel</a>
         </div>
       </article>
@@ -587,7 +633,7 @@
         <h2 id="svc-cta" data-reveal data-delay="60">Tell us the route. We will do the planning.</h2>
         <p data-reveal data-delay="120">Share your journey details and receive availability, vehicle options and a clear fare.</p>
         <div class="hero__actions" data-reveal data-delay="160">
-          <a class="btn" href="https://wa.me/919042209448?text=Hello%20Vellore%20One%20Way%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab%20ride" target="_blank" rel="noopener">Book your ride <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--sheen" href="https://wa.me/919042209448?text=Hello%20Vellore%20One%20Way%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab%20ride" target="_blank" rel="noopener">Book your ride <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn--ghost" href="tariff.html">View tariff guidance</a>
         </div>
       </div>
