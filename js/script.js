@@ -689,6 +689,23 @@ const TARIFF_CONFIG = {
   }
 
   /* ------------------------------------------------------------------ */
+  /* 13. Mobile coverage directory toggle                                */
+  /* ------------------------------------------------------------------ */
+  function initDistrictDirectory() {
+    const card = $("#coverageDistricts");
+    if (!card) return;
+    const toggle = $(".coverage-districts-toggle", card);
+    const label = toggle ? $("[data-toggle-label]", toggle) : null;
+    if (!toggle || !label) return;
+
+    toggle.addEventListener("click", () => {
+      const expanded = card.classList.toggle("is-expanded");
+      toggle.setAttribute("aria-expanded", String(expanded));
+      label.textContent = expanded ? "Show compact swipe deck" : "View all 38 in grid";
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Boot                                                                */
   /* ------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
@@ -708,5 +725,6 @@ const TARIFF_CONFIG = {
     initDateMin();
     initSmoothAnchors();
     initBookingLinks();
+    initDistrictDirectory();
   });
 })();

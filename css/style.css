@@ -1533,6 +1533,8 @@ body.nav-open .nav__toggle span {
   font-weight: 600;
   color: var(--ink);
 }
+.coverage-districts-head,
+.coverage-districts-foot { display: none; }
 .coverage-note {
   display: flex;
   gap: 0.85rem;
@@ -2963,7 +2965,149 @@ body.nav-open .nav__toggle span {
   .booking__actions .btn { width: 100%; min-height: 50px; font-size: 1rem; }
   .service-grid, .vehicle-grid, .testimonial-grid, .vehicle-tariff-grid, .benefit-grid, .process { grid-template-columns: 1fr; }
   .benefit { border-right: 0; padding-right: 0; padding-left: 0 !important; }
-  .district-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #coverage .intro-figure__main { aspect-ratio: 16 / 10 !important; }
+  .coverage-districts-card {
+    background: linear-gradient(155deg, var(--ink) 0%, #1a1e26 100%);
+    border: 1px solid rgba(var(--gold-rgb), 0.35);
+    border-top: 3px solid var(--gold);
+    border-radius: var(--radius-lg);
+    padding: 0.95rem 0.9rem 0.9rem;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .coverage-districts-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(var(--gold-rgb), 0.22);
+  }
+  .coverage-districts-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .coverage-districts-pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: beaconPulse 2.2s ease-in-out infinite;
+  }
+  .coverage-districts-swipe {
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(var(--gold-rgb), 0.16);
+    border: 1px solid rgba(var(--gold-rgb), 0.38);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    transition: opacity 0.25s var(--ease);
+  }
+  .coverage-districts-card.is-expanded .coverage-districts-swipe {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .coverage-districts-card .district-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(4, minmax(0, auto));
+    grid-auto-columns: max-content;
+    gap: 0.45rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    padding: 0.1rem 1.4rem 0.65rem 0.05rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--gold-rgb), 0.55) transparent;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+  }
+  .coverage-districts-card .district-grid::-webkit-scrollbar {
+    height: 4px;
+  }
+  .coverage-districts-card .district-grid::-webkit-scrollbar-thumb {
+    background: rgba(var(--gold-rgb), 0.55);
+    border-radius: 999px;
+  }
+  .coverage-districts-card.is-expanded .district-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    overflow-x: visible;
+    padding: 0.1rem 0 0.25rem;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .coverage-districts-card .district {
+    min-height: 36px;
+    padding: 0.38rem 0.78rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(var(--gold-rgb), 0.28);
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+  .coverage-districts-card .district:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .coverage-districts-card .district--home {
+    background: linear-gradient(135deg, rgba(var(--gold-rgb), 0.3), rgba(var(--gold-rgb), 0.14));
+    border-color: var(--gold);
+    color: var(--gold-soft);
+    font-weight: 700;
+  }
+  .coverage-districts-foot {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(var(--gold-rgb), 0.18);
+  }
+  .coverage-districts-toggle {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: rgba(var(--gold-rgb), 0.14);
+    border: 1px solid rgba(var(--gold-rgb), 0.45);
+    color: var(--gold-soft);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+  .coverage-districts-toggle svg {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.3s var(--ease);
+  }
+  .coverage-districts-card.is-expanded .coverage-districts-toggle svg {
+    transform: rotate(180deg);
+  }
+  .coverage-clusters li {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
   .stat-list { grid-template-columns: 1fr 1fr; gap: 1rem; }
   .intro-figure__sub { position: relative; right: auto; bottom: auto; width: 62%; margin: -2.5rem 0 0 auto; }
   .matrix-card__header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
@@ -3111,7 +3255,6 @@ body.nav-open .nav__toggle span {
   .service-card__road { padding: 0 0.5rem; }
   .service-card__mode { font-size: 0.5625rem; letter-spacing: 0.08em; padding: 0.14rem 0.45rem; }
   .quote-equation-stops { font-size: 0.5625rem; letter-spacing: 0.08em; }
-  .district-grid { grid-template-columns: 1fr; }
   .stat-list { grid-template-columns: 1fr; }
   .faq__q { padding: 1rem 0; font-size: 1rem; }
 }
@@ -3147,7 +3290,8 @@ body.nav-open .nav__toggle span {
   .service-card__lane, .service-card__cab, .vehicle__media::before,
   .vehicle-tariff__media::before, .service-detail__media::before,
   .coverage-track__road, .coverage-track__cab,
-  .coverage-track__cab svg, .quote-equation-lane::before, .quote-equation-cab {
+  .coverage-track__cab svg, .quote-equation-lane::before, .quote-equation-cab,
+  .coverage-districts-pulse {
     animation: none !important;
   }
   .hero__cab-runner, .service-card__cab, .coverage-track__cab, .quote-equation-cab {

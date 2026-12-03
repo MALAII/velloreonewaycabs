@@ -715,7 +715,12 @@
           </div>
         </div>
         <div>
-          <div class="district-grid" data-reveal>
+          <div class="coverage-districts-card" id="coverageDistricts" data-reveal>
+            <div class="coverage-districts-head">
+              <span class="coverage-districts-title"><span class="coverage-districts-pulse" aria-hidden="true"></span>38 Districts Across TN</span>
+              <span class="coverage-districts-swipe">Swipe &rarr;</span>
+            </div>
+            <div class="district-grid" id="districtGrid">
           <div class="district"><span class="district__dot" aria-hidden="true"></span>Ariyalur</div>
           <div class="district"><span class="district__dot" aria-hidden="true"></span>Chengalpattu</div>
           <div class="district"><span class="district__dot" aria-hidden="true"></span>Chennai</div>
@@ -754,6 +759,13 @@
           <div class="district"><span class="district__dot" aria-hidden="true"></span>Viluppuram</div>
           <div class="district"><span class="district__dot" aria-hidden="true"></span>Virudhunagar</div>
           <div class="district"><span class="district__dot" aria-hidden="true"></span>The Nilgiris</div>
+          </div>
+          <div class="coverage-districts-foot">
+            <button class="coverage-districts-toggle" type="button" aria-expanded="false" aria-controls="districtGrid">
+              <span data-toggle-label>View all 38 in grid</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
           </div>
           <div class="coverage-track" data-reveal aria-hidden="true">
             <div class="coverage-track__labels">
